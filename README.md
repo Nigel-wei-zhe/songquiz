@@ -77,6 +77,8 @@ docs/             README 用的截圖
 
 每個頁面都是單一 HTML 檔，樣式和程式碼寫在裡面；播放用 YouTube IFrame Player API。
 
+介面做成一台隨身聽的面板：淺灰機殼、橘色按鍵、液晶顯示窗，倒數是一顆旋鈕。三個頁面共用同一組顏色，定義在各自 `<style>` 開頭的 `:root`；字體是 Noto Sans TC 和 IBM Plex Mono，從 Google Fonts 載入。
+
 ## 題庫格式
 
 兩個 JSON 檔都是陣列，一筆是一支影片。

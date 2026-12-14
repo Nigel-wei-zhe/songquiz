@@ -3,59 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07050C">
+<meta name="theme-color" content="#D8D8D2">
 <title>題庫標記</title>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@900&family=DotGothic16&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07050C;--glass:#120A1A;--pink:#ff2fae;--pinkL:#ff8ad8;--core:#fff6fc;--cyan:#14c8ff;--cyanL:#7fe9ff;--amber:#ffc35a;--red:#ff4d5e;--green:#4dffa6;--dim:#8a7f99;
-  --pt:env(safe-area-inset-top);--pb:env(safe-area-inset-bottom)}
+:root{--bg:#D8D8D2;--key:#EDEDE8;--key2:#CFCFC9;--edge:#A9A9A2;--ink:#1E1F1C;--or:#FF5B14;--orD:#B83C06;--lcd:#C6D2AE;--lcdI:#1B2714;--red:#B3261E;--green:#1F6B3A;--dim:#4A4B46;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--pt:env(safe-area-inset-top);--pb:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:#eee;font:15px/1.5 "Noto Sans TC",system-ui,sans-serif;padding:calc(10px + var(--pt)) 14px calc(16px + var(--pb))}
-.num{font-family:"DotGothic16",monospace;color:var(--amber)}
-button{font:inherit;color:#eee;background:var(--glass);border:1.5px solid #2a1d36;border-radius:12px;padding:10px 8px;cursor:pointer;touch-action:manipulation}
-button:active{transform:scale(.97)}
-.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
-#tabs{display:flex;gap:4px;align-items:center;padding:4px;background:var(--glass);border:1px solid #2a1d36;border-radius:14px}
-#tabs button{height:36px;padding:0 14px;border:0;border-radius:10px;background:none;font-size:14px;color:#b3a6c4}
-#tabs button.on{color:#fff;background:#25102d;box-shadow:inset 0 0 0 1.5px var(--pinkL),0 0 10px #ff2fae55}
-#prog{padding-right:8px}
-button:focus-visible{outline:2px solid var(--cyanL);outline-offset:2px}
-::selection{background:#ff2fae55}
-#prog{margin-left:auto;font-size:13px;color:var(--dim)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC",system-ui,sans-serif;padding:calc(10px + var(--pt)) 14px calc(16px + var(--pb))}
+.num{font-family:var(--mono);font-weight:700;font-variant-numeric:tabular-nums}
+button{font:inherit;color:var(--ink);background:var(--key);border:1px solid var(--edge);border-radius:10px;box-shadow:0 3px 0 var(--edge);padding:10px 8px;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+::selection{background:#ff5b1455}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+#tabs{display:flex;gap:0;align-items:center;padding:4px;background:var(--ink);border-radius:10px}
+#tabs button,#tabs button:active{height:38px;padding:0 14px;border:0;border-radius:7px;background:none;box-shadow:none;transform:none;font-size:14px;color:var(--bg)}
+#tabs button.on{color:var(--ink);font-weight:700;background:var(--key);box-shadow:inset 0 -3px 0 var(--edge)}
+#prog{margin-left:auto;padding-right:8px;font-size:13px;color:var(--bg)}
 #pw{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
 #pw iframe,#player{position:absolute;inset:0;width:100%;height:100%}
 #nav{display:flex;align-items:center;gap:8px}
 #nav button{width:52px;flex:none;font-size:18px}
-#ttl{flex:1;text-align:center;min-width:0}
-#song{font-family:"Zen Maru Gothic";font-weight:900;font-size:22px;color:var(--core);text-shadow:0 0 10px var(--pink)}
-#meta{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ttl{flex:1;text-align:center;min-width:0;background:var(--lcd);color:var(--lcdI);border:6px solid var(--ink);border-radius:12px;padding:4px 10px}
+#song{font-weight:900;font-size:22px;line-height:1.3}
+#meta{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #time{display:flex;align-items:center;justify-content:center;gap:6px}
 #now{font-size:30px;min-width:96px;text-align:center}
-#time button{padding:8px 0;width:54px;font-size:13px}
-#play{width:64px !important;font-size:18px !important;border-color:var(--pinkL) !important}
+#time button{padding:8px 0;width:54px;font:700 13px var(--mono)}
+#play{width:64px !important;font-size:18px !important;background:var(--or);border-color:var(--orD);box-shadow:0 4px 0 var(--orD)}
+#play:active{box-shadow:0 2px 0 var(--orD)}
 .marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .mk{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px}
 .mk b{font-size:15px}
 .mk .v{font-size:18px;min-height:24px}
-.mk.set{border-color:var(--green);box-shadow:0 0 8px #00e676}
-.mk.auto{border-color:#2f5a6a}.mk.auto .v{color:var(--cyanL)}.mk.auto small::before{content:'自動・';color:var(--cyanL)}
+.mk.set{border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.mk.auto .v{color:var(--tx2,#4A4B46)}.mk.auto small::before{content:'自動・';font-weight:700;color:var(--ink)}
 .mk small{font-size:11px;color:var(--dim)}
 .tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tests button{font-size:13px;color:var(--cyanL);border-color:#2f5a6a;padding:8px 4px}
-.tests button:disabled{opacity:.3}
+.tests button{font-size:13px;padding:8px 4px}
+.tests button:disabled{opacity:.45}
 #row2{display:flex;gap:8px}
 #row2 button{flex:1}
-#skip.on{border-color:var(--red);color:var(--red)}
+#ok{border-color:var(--green);color:var(--green);font-weight:700}
+#skip.on{background:var(--red);border-color:#7a1a14;box-shadow:0 3px 0 #7a1a14;color:#fff}
 #clr{color:var(--dim)}
-#copy{border-color:var(--pinkL);color:var(--core);box-shadow:0 0 12px var(--pink);font-family:"Zen Maru Gothic";font-weight:900;font-size:18px;padding:14px}
+#copy{background:var(--or);border-color:var(--orD);box-shadow:0 5px 0 var(--orD);font-weight:900;font-size:18px;padding:14px}
+#copy:active{box-shadow:0 2px 0 var(--orD)}
 #help{font-size:12px;color:var(--dim);line-height:1.7}
-#out{width:100%;height:120px;background:var(--glass);color:#ddd;border:1px solid #3a2a48;border-radius:10px;font:12px/1.4 monospace;display:none}
-#jump{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+#out{width:100%;height:120px;background:var(--key);color:var(--ink);border:1px solid var(--edge);border-radius:10px;font:12px/1.4 var(--mono);display:none}
+#jump{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 #jump::-webkit-scrollbar{display:none}
-#jump button{flex:none;padding:4px 10px;font-size:12px;border-radius:999px;color:var(--dim)}
-#jump button.done{border-color:#1e6a46;color:var(--green)}
-#jump button.cur{border-color:var(--pinkL);color:#fff}
-#toast{position:fixed;left:50%;bottom:calc(20px + var(--pb));transform:translateX(-50%);background:var(--glass);border:1px solid var(--cyan);padding:8px 16px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none;font-size:14px;white-space:nowrap}
+#jump button{flex:none;padding:4px 10px;font-size:12px;border-radius:7px;color:var(--dim);box-shadow:0 2px 0 var(--edge)}
+#jump button.done{border-color:var(--green);color:var(--green)}
+#jump button.cur{background:var(--ink);border-color:#000;box-shadow:0 2px 0 #000;color:var(--key)}
+#toast{position:fixed;left:50%;bottom:calc(20px + var(--pb));transform:translateX(-50%);background:var(--ink);color:var(--key);padding:8px 16px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none;font-size:14px;white-space:nowrap}
 #toast.on{opacity:1}
 </style>
 </head>
@@ -73,7 +75,7 @@ button:focus-visible{outline:2px solid var(--cyanL);outline-offset:2px}
   <div id="time2" style="display:flex;justify-content:center"><button id="play" style="width:64px">▶</button></div>
   <div class="marks" id="marks"></div>
   <div class="tests" id="tests"></div>
-  <div id="row2"><button id="ok" style="border-color:#1e6a46;color:var(--green)">對，沒問題</button><button id="skip">剔除這首</button><button id="clr">清掉這首的標記</button></div>
+  <div id="row2"><button id="ok">對，沒問題</button><button id="skip">剔除這首</button><button id="clr">清掉這首的標記</button></div>
   <button id="copy">複製結果（已標 <span id="cnt">0</span> 首）</button>
   <textarea id="out" readonly></textarea>
   <div id="help">播到位置後按上面的標記鈕，就記下目前的秒數；再按一次會改成新的秒數。標完一首直接按 › 換下一首。進度存在這支手機的瀏覽器裡，關掉再開還在。全部標完（或標一部分也行）按「複製結果」，貼給 Claude。</div>
