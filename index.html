@@ -16,6 +16,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:#eee;font:16px/1.5 "No
 body{background:radial-gradient(ellipse at 50% -10%,#3a0f3a 0%,transparent 55%),radial-gradient(ellipse at 50% 120%,#0b2a3a 0%,transparent 55%),var(--bg)}
 ::selection{background:#ff2fae55;color:#fff}
 svg{display:block;flex:none}
+[hidden]{display:none !important}
 .neon{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:var(--core);text-shadow:0 0 4px var(--pinkL),0 0 12px var(--pink),0 0 28px var(--pink)}
 .neonC{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:#effcff;text-shadow:0 0 4px var(--cyanL),0 0 12px var(--cyan)}
 .num{font-family:"DotGothic16",monospace;color:var(--amber);font-variant-numeric:tabular-nums}
@@ -63,9 +64,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .pill.on{border-color:var(--cyanL);color:#fff;background:#0d1a24;box-shadow:inset 0 0 8px rgba(20,200,255,.35)}
 .pill small{font:12px "DotGothic16";color:var(--tx3);margin-left:5px}
 .pill.on small{color:var(--amber)}
-#nq{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:var(--glass);border:1.5px solid var(--line);border-radius:14px}
-#nq .pill{height:38px;border:0;border-radius:10px;background:none;padding:0}
-#nq .pill.on{background:#0d1a24;box-shadow:inset 0 0 0 1.5px var(--cyanL)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:var(--glass);border:1.5px solid var(--line);border-radius:14px}
+.seg .pill{height:38px;border:0;border-radius:10px;background:none;padding:0}
+.seg .pill.on{background:#0d1a24;box-shadow:inset 0 0 0 1.5px var(--cyanL)}
+#way{grid-template-columns:1fr 1fr}
+/* 每日挑戰／朋友傳來的題目 */
+#quick{margin-top:14px}
+.qk{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-color:#5a2a50;background:linear-gradient(#22091f,#150618)}
+.qk .tx{flex:1;min-width:0}
+.qk b{display:block;font-size:16px;color:#fff}
+.qk .d{display:block;font-size:12.5px;color:var(--tx2);line-height:1.5;margin-top:1px}
+.qk .go{font-size:13px;color:var(--pinkL);white-space:nowrap}
+.qk.done{border-color:var(--line);background:var(--glass)}
+.qk.done .go{font:20px "DotGothic16";color:var(--amber)}
 .dockb{position:sticky;bottom:0;margin-top:auto;padding:22px 0 calc(16px + var(--pb));background:linear-gradient(transparent,var(--bg) 30%);display:flex;flex-direction:column;gap:8px}
 
 /* ===== 關卡卡片 ===== */
@@ -125,6 +136,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #bStep .pt{font:22px/1 "DotGothic16";color:var(--amber);font-weight:400}
 #bStep .pt::after{content:'分';font:12px "Noto Sans TC";margin-left:2px;color:var(--tx2)}
 #bBad{align-self:center}
+/* 單人：選項 */
+#opts{display:none;grid-template-columns:1fr 1fr;gap:8px}
+#opts.on{display:grid}
+.opt{min-height:52px;padding:6px 10px;font-size:15px;line-height:1.3;color:#fff;overflow-wrap:anywhere}
+.opt.cut{opacity:.25;text-decoration:line-through;pointer-events:none}
+.big.sm{height:48px;font-size:17px;letter-spacing:.08em;text-indent:.08em}
+#sc{font-size:18px}
 
 /* ===== 公布 ===== */
 #ans{text-align:center;margin-top:4px}
@@ -134,6 +152,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #ansMeta .y{color:var(--amber);font-family:"DotGothic16"}
 #ansStyle{display:inline-block;color:var(--cyanL);font-size:12px;margin-top:6px;border:1px solid #1f4f60;border-radius:999px;padding:1px 10px}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
+#ansSrc{display:block;color:var(--tx3);font-size:12px;margin-top:8px;text-decoration:none}
+#ansSrc u{color:var(--tx2);text-underline-offset:3px}
+#res{text-align:center;font-size:17px;color:var(--tx2)}
+#res b{font-family:"Zen Maru Gothic";font-weight:900;font-size:24px;display:block}
+#res.ok b{color:var(--green);text-shadow:0 0 10px #00e67688}
+#res.no b{color:var(--red)}
+#res .num{font-size:18px}
 #bOrig{align-self:center;height:38px;padding:0 16px;font-size:14px;display:flex;align-items:center;gap:6px}
 /* 回報（預設收合） */
 #fb{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -170,6 +195,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .rk .nm{flex:1;font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rk .s{font-size:24px}
 #end .dockb{margin-top:auto}
+#solo{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px;color:var(--tx2);font-size:15px}
+.mks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.mks i{width:26px;height:26px;border-radius:7px;background:#2a1d36}
+.mks i.m0{background:var(--green);box-shadow:0 0 8px #00e67688}.mks i.m1{background:var(--amber)}.mks i.m2{background:#ff8a3d}
+#bShare{height:50px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px}
 
 #toast{position:fixed;left:50%;top:calc(16px + var(--pt));transform:translate(-50%,-8px);background:#0d1a24;border:1px solid var(--cyan);color:#fff;padding:8px 16px;border-radius:12px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:9;font-size:14px;white-space:nowrap;box-shadow:0 6px 20px #000a}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -182,10 +212,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <section class="scr on" id="setup">
   <div class="hero">
     <div id="title" class="neon">原曲是哪首？</div>
-    <div id="tagline">原曲、改編混著來，看誰耳朵最靈</div>
+    <div id="tagline">爵士版、弦樂版、樂團翻唱版，聽得出原本是哪首嗎？</div>
+  </div>
+
+  <div class="sec" id="quick">
+    <button class="qk" id="bShared" hidden><span class="tx"><b>朋友傳來的題目</b><span class="d" id="sharedD"></span></span><span class="go">開始</span></button>
+    <button class="qk" id="bDaily"><span class="tx"><b>每日挑戰</b><span class="d" id="dailyD"></span></span><span class="go" id="dailyS"></span></button>
   </div>
 
   <div class="sec">
+    <div class="lbl">玩法</div>
+    <div id="way" class="seg"></div>
+  </div>
+
+  <div class="sec" id="secP">
     <div class="lbl">玩家</div>
     <div id="plist"></div>
     <button id="addP"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>加一位</button>
@@ -208,7 +248,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 
   <div class="sec">
     <div class="lbl">題數</div>
-    <div id="nq"></div>
+    <div id="nq" class="seg"></div>
   </div>
 
 
@@ -229,7 +269,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 
 <!-- 遊戲中（播放與公布共用，播放器 iframe 不搬動） -->
 <section class="scr" id="game">
-  <div id="top"><span>第 <span class="num q" id="qn">1</span> / <span class="num" id="qt">10</span> 題</span><span id="modeTag"></span><button id="quit">結束</button></div>
+  <div id="top"><span>第 <span class="num q" id="qn">1</span> / <span class="num" id="qt">10</span> 題</span><span id="modeTag"></span><span id="sc" class="num" hidden></span><button id="quit">結束</button></div>
   <div id="prog"><i></i></div>
   <div id="stage">
     <div id="player"></div>
@@ -243,6 +283,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     <div id="ask"><span id="askTx"></span><span id="ptNow"></span></div>
     <div id="steps" class="ladder"></div>
     <div id="hint" class="neonC"></div>
+    <div id="opts"></div>
     <div class="ctl">
       <button id="bStep"></button>
       <button class="big main" id="bMain">播放</button>
@@ -255,9 +296,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
       <div id="ansBig" class="neon"></div>
       <div id="ansMeta"></div>
       <div id="ansStyle"></div>
+      <a id="ansSrc" target="_blank" rel="noopener"></a>
     </div>
     <button class="sub" id="bOrig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>聽原曲對照</button>
     <div id="who"><div id="whoT"></div><div id="chips"></div></div>
+    <div id="res" hidden></div>
     <div id="fb">
       <button class="ghost" id="fbT" aria-expanded="false" aria-controls="fbBox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h13l-2.5 4.5L18 13H5"/></svg>回報</button>
       <div id="fbBox"><div id="fbWho"></div><div id="fbTags"></div></div>
@@ -272,7 +315,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   <svg id="crown" width="44" height="34" viewBox="0 0 44 34" fill="currentColor"><path d="M4 28 1 7l11 8L22 1l10 14 11-8-3 21z"/><rect x="4" y="30" width="36" height="4" rx="1.5"/></svg>
   <div id="endT" class="neon"></div>
   <div id="rank"></div>
+  <div id="solo" hidden></div>
   <div class="dockb">
+    <button class="sub" id="bShare"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 12v7h14v-7"/></svg><span id="shareTx"></span></button>
     <button class="big main" id="bReplay">再來一局</button>
     <button class="ghost" id="bHome">回到設定</button>
     <button class="ghost fbCopy" hidden></button>
@@ -306,9 +351,9 @@ const ORDER = ['intro', 'ladder', 'artist']; // 'next'（接下一句）使用�
 const hasStop = o => o.stop != null && o.stop > 3;
 const hasIntro = o => !o.mvOnly; // 只有 MV 的新歌開頭可能是片頭，不拿來猜前奏
 const DEF_START = 30, CLIP = 20;
-const LS = 'sqCfg3', LSP = 'sqPlayed', LSF = 'sqFeedback';
+const LS = 'sqCfg3', LSP = 'sqPlayed', LSF = 'sqFeedback', LSD = 'sqDaily';
 let ALL = [], ORIG = [];
-let cfg = {players:['玩家 1','玩家 2','玩家 3'], sets:SETS.map(s => s.k), eras:ERAS.map(e => e.k), modes:[...ORDER], nq:10};
+let cfg = {players:['玩家 1','玩家 2','玩家 3'], sets:SETS.map(s => s.k), eras:ERAS.map(e => e.k), modes:[...ORDER], nq:10, solo:false};
 try { Object.assign(cfg, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
 if (!cfg.sets.length || cfg.sets.some(k => !SETS.some(s => s.k === k))) cfg.sets = SETS.map(s => s.k); // 舊版分組 → 全選
 if (!cfg.eras?.length || cfg.eras.some(k => !ERAS.some(e => e.k === k))) cfg.eras = ERAS.map(e => e.k);
@@ -333,6 +378,11 @@ const setCount = s => s.k === 'orig' ? ORIG.filter(o => !o.skip).length : ALL.fi
 // 各關需要的題庫：前奏秒殺只用原唱、改編三段式只用改編、猜原唱兩種都行
 const canMode = k => k === 'intro' ? origs().some(hasIntro) : k === 'next' ? origs().length > 0 : k === 'ladder' ? covers().length > 0 : covers().length + origs().length > 0;
 const origOf = song => ORIG.find(o => o.song === song && !o.skip);
+// 固定種子的亂數：每日挑戰、選擇題的選項要每個人都一樣
+const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0; };
+const rng = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const shuf = (arr, r = Math.random) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const BASE = location.origin + location.pathname;
 const startOf = v => v.start != null ? v.start : DEF_START;
 
 // ===== 開場 =====
@@ -346,6 +396,9 @@ function paintSetup() {
     return c ? `<button class="pill${cfg.sets.includes(s.k) ? ' on' : ''}" data-set="${s.k}">${s.n}<small>${c}</small></button>` : ''; }).join('');
   $('eras').innerHTML = ERAS.map(e => { const c = eraCount(e);
     return `<button class="pill${cfg.eras.includes(e.k) ? ' on' : ''}" data-era="${e.k}">${e.n}<small>${c}</small></button>`; }).join('');
+  $('way').innerHTML = [[false, '多人派對'], [true, '單人挑戰']].map(([v, n]) => `<button class="pill${!!cfg.solo === v ? ' on' : ''}" data-way="${v ? 1 : 0}" aria-pressed="${!!cfg.solo === v}">${n}</button>`).join('');
+  $('secP').style.display = cfg.solo ? 'none' : '';
+  paintQuick();
   $('nq').innerHTML = [6, 10, 15, 20].map(n => `<button class="pill${cfg.nq === n ? ' on' : ''}" data-nq="${n}">${n} 題</button>`).join('');
 }
 $('plist').addEventListener('input', e => { if (e.target.dataset.i != null) { cfg.players[+e.target.dataset.i] = e.target.value; save(); } });
@@ -362,6 +415,7 @@ $('setup').addEventListener('click', e => {
   else if (b.dataset.set) tog(cfg.sets, b.dataset.set);
   else if (b.dataset.era) tog(cfg.eras, b.dataset.era);
   else if (b.dataset.nq) cfg.nq = +b.dataset.nq;
+  else if (b.dataset.way) cfg.solo = b.dataset.way === '1';
   else return;
   save(); paintSetup();
 });
@@ -375,6 +429,40 @@ $('start').onclick = () => {
   if (bad.length) toast(`略過${bad.map(k => MODES[k].n).join('、')}（題庫沒勾到）`);
   newGame();
 };
+
+// ===== 每日挑戰、朋友傳來的題目 =====
+// 每日：全部人同一天同 5 首改編（都有原曲可對照），不看題庫與年代設定
+const today = () => { const d = new Date(); return {key: `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, md: `${d.getMonth() + 1}/${d.getDate()}`, n: Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5)}; };
+function dailySongs() {
+  const seen = new Set(), pool = ALL.filter(x => !x.skip && x.embed && origOf(x.song)).sort((a, b) => a.yt < b.yt ? -1 : 1).filter(x => !seen.has(x.song) && seen.add(x.song));
+  const order = shuf(pool, rng(20261124)), at = today().n * 5 % order.length; // 一輪出完才會重複
+  return [...Array(10)].map((_, i) => order[(at + i) % order.length]); // 前 5 首出題，後 5 首是播不了時的替補
+}
+const dailyDone = () => { try { const r = JSON.parse(localStorage.getItem(LSD) || 'null'); return r && r.d === today().key ? r : null; } catch (e) { return null; } };
+let SHARED = null; // {qs:[[mode, video]…], solo}
+function readShared() { // ?q=l影片ID.i影片ID…&p=1（p＝多人）
+  const u = new URLSearchParams(location.search), raw = u.get('q'); if (!raw) return;
+  const L = {i: 'intro', l: 'ladder', a: 'artist'};
+  const qs = raw.split('.').map(t => [L[t[0]], videoOf(t.slice(1))]).filter(([m, v]) => m && v && !v.skip && (m !== 'intro' || v.orig) && (m !== 'ladder' || !v.orig));
+  if (qs.length) SHARED = {qs, solo: u.get('p') !== '1'};
+  history.replaceState(null, '', location.pathname);
+}
+function paintQuick() {
+  const r = dailyDone(), t = today();
+  $('bDaily').classList.toggle('done', !!r);
+  $('dailyD').textContent = r ? `${t.md} 已完成，明天再來` : `${t.md}・5 首改編猜原曲，大家同一組`;
+  $('dailyS').textContent = r ? `${r.s}/${r.max}` : '開始';
+  $('bShared').hidden = !SHARED;
+  if (SHARED) $('sharedD').textContent = `${SHARED.qs.length} 題・${SHARED.solo ? '單人選擇題' : '多人派對'}`;
+}
+$('bDaily').onclick = () => {
+  const r = dailyDone();
+  if (r) { G = {daily: true, solo: true, fixed: true, qs: [], marks: r.m, score: [r.s], max: r.max}; return finish(); }
+  if (!ALL.length) return toast('題庫還在載入');
+  const d = dailySongs();
+  startGame(d.slice(0, 5).map(x => makeQ('ladder', x)), {solo: true, daily: true, fixed: true, spare: d.slice(5)});
+};
+$('bShared').onclick = () => startGame(SHARED.qs.map(([m, v]) => makeQ(m, v)), {solo: SHARED.solo, fixed: true});
 
 // ===== 出題 =====
 // 配額：每局同一原唱最多約 1/5 的題數（至少 2 題）；合唱的每位都算一次
@@ -420,8 +508,8 @@ function makeQ(mode, x) {
   let steps;
   if (mode === 'intro') steps = [3, 6, 12].map((len, i) => ({v: x, start: x.intro || 0, len, pt: 3 - i}));
   else if (mode === 'ladder') { const o = origOf(x.song);
-    steps = [{v: x, start: startOf(x), len: CLIP, pt: 3}, {v: x, start: startOf(x), len: CLIP, pt: 2, hint: h1},
-             o ? {v: o, start: startOf(o), len: CLIP, pt: 1, hint: h1, tag: '原曲'} : {v: x, start: startOf(x), len: CLIP, pt: 1, hint: h1 + `<small>原唱：${esc(x.artist)}</small>`}]; }
+    steps = [{v: x, start: startOf(x), len: CLIP, pt: 3}, {v: x, start: startOf(x), len: CLIP, pt: 2, hint: h1, cut: 1},
+             o ? {v: o, start: startOf(o), len: CLIP, pt: 1, hint: h1, cut: 1, tag: '原曲'} : {v: x, start: startOf(x), len: CLIP, pt: 1, hint: h1 + `<small>原唱：${esc(x.artist)}</small>`, cut: 1, sh: `原唱：${esc(x.artist)}`}]; }
   else if (mode === 'next') { // 從副歌起點唱到停點；太短就往前多給 8 秒
     const a = x.start != null && x.stop - x.start >= 3 ? x.start : Math.max(0, x.stop - 8);
     steps = [{v: x, start: a, len: x.stop - a, pt: 2}]; }
@@ -430,10 +518,29 @@ function makeQ(mode, x) {
   return {mode, song: x.song, artist: x.artist, year: yearOf(x), era: eraOf(x), style: x.orig ? '原曲' : x.style, steps, ids: steps.map(s => s.v.yt), cover: x.orig ? null : x, orig: x.orig ? x : origOf(x.song)};
 }
 
+// 選擇題的選項：猜歌名先放同歌手的一首、再放同年代的；猜原唱放同年代的其他歌手
+function optionsFor(q) {
+  const r = rng(hash(q.ids[0])), art = q.mode === 'artist', me = singers(q);
+  const key = x => art ? x.artist : x.song, ans = art ? q.artist : q.song;
+  const seen = new Set([ans]), out = [];
+  const pool = shuf([...ORIG, ...ALL].filter(x => !x.skip).sort((a, b) => a.yt < b.yt ? -1 : 1), r)
+    .filter(x => !art || !singers(x).some(a => me.includes(a)));
+  const tiers = art ? [[x => eraOf(x) === q.era, 3], [() => true, 3]] : [[x => x.artist === q.artist, 1], [x => eraOf(x) === q.era, 3], [() => true, 3]];
+  for (const [ok, cap] of tiers) for (const x of pool) { if (out.length >= cap) break; if (ok(x) && !seen.has(key(x))) { seen.add(key(x)); out.push(key(x)); } }
+  return shuf([ans, ...out], r);
+}
 function newGame() {
   const qs = buildQuestions();
   if (!qs.length) return toast('題庫不夠，換個選擇');
-  G = {qs, i: 0, score: cfg.players.map(() => 0)};
+  startGame(qs, {solo: !!cfg.solo});
+}
+function startGame(qs, o) {
+  if (!qs.length) return toast('題庫不夠，換個選擇');
+  if (o.fixed) qs.forEach(q => delete q.x2); // 每日、朋友的題目：不雙倍、不能換歌，大家條件一樣
+  G = {qs, i: 0, score: o.solo ? [0] : cfg.players.map(() => 0), marks: [], streak: 0, ...o};
+  if (G.solo) qs.forEach(q => q.opts = optionsFor(q));
+  $('sc').hidden = !G.solo; $('sc').textContent = '0 分';
+  $('bBad').style.display = G.fixed ? 'none' : '';
   $('qt').textContent = qs.length;
   keepAwake();
   nextQ();
@@ -449,7 +556,7 @@ function roundCard(k) {
   $('cardT').textContent = m.n;
   $('cardD').textContent = m.d;
   $('cardNo').textContent += `・共 ${mods.length} 關`;
-  $('cardPts').innerHTML = m.pts.map(([n, p]) => `<i>${n}<b>${p}</b></i>`).join('');
+  $('cardPts').innerHTML = m.pts.map(([n, p]) => `<i>${G.solo && n === '改編＋提示' ? '少兩個選項' : n}<b>${p}</b></i>`).join('');
   $('cardT').style.animation = 'none'; void $('cardT').offsetWidth; $('cardT').style.animation = '';
   stopVid();
   show('card');
@@ -459,7 +566,8 @@ $('bCard').onclick = () => question();
 // ===== 一題：ready → play → pause →（下一段）… → reveal =====
 function question() {
   const q = G.qs[G.i];
-  G.st = 'ready'; G.step = 0; G.got = new Set();
+  G.st = 'ready'; G.step = 0; G.got = new Set(); G.pick = null;
+  $('opts').classList.remove('on'); $('bMain').className = 'big main';
   $('qn').textContent = G.i + 1;
   $('prog').firstChild.style.width = (G.i / G.qs.length * 100) + '%';
   $('modeTag').textContent = MODES[q.mode].n;
@@ -491,14 +599,20 @@ function paintStep() {
   $('askTx').textContent = MODES[q.mode].ask;
   $('ptNow').textContent = '最後一題・雙倍';
   $('ptNow').classList.toggle('x2', !!q.x2);
-  const lab = st => q.mode === 'intro' ? st.len + ' 秒' : st.tag || (st.hint ? '＋提示' : st.v.orig ? '原曲' : '改編');
+  const lab = st => q.mode === 'intro' ? st.len + ' 秒' : st.tag || (G.solo && st.cut ? '少兩個選項' : st.hint ? '＋提示' : st.v.orig ? '原曲' : '改編');
   $('steps').innerHTML = q.steps.map((st, i) => `<i class="${i === G.step ? 'on' : i < G.step ? 'done' : ''}">${lab(st)}<b>${st.pt * (q.x2 ? 2 : 1)}</b></i>`).join('');
   if ($('sec')) $('sec').textContent = s.len;
   $('ring').style.setProperty('--p', 0);
-  $('bStep').innerHTML = nx ? `<span class="l">${ICON.next}${q.mode === 'intro' ? '再放 ' + nx.len + ' 秒' : nx.tag ? '換聽原曲' : '給提示'}</span><span class="pt">${nx.pt * (q.x2 ? 2 : 1)}</span>` : '';
+  $('bStep').innerHTML = nx ? `<span class="l">${ICON.next}${q.mode === 'intro' ? '再放 ' + nx.len + ' 秒' : nx.tag ? '換聽原曲' : G.solo && nx.cut ? '刪去兩個選項' : '給提示'}</span><span class="pt">${nx.pt * (q.x2 ? 2 : 1)}</span>` : '';
   $('bStep').classList.toggle('on', !!nx && G.st === 'pause');
-  if (s.hint) $('hint').innerHTML = s.hint;
+  if (s.hint) $('hint').innerHTML = G.solo && s.cut ? s.sh || '' : s.hint;
+  if (G.solo) { // 選項：播過才出現；進到提示段就刪去兩個錯的
+    const ans = q.mode === 'artist' ? q.artist : q.song, gone = s.cut ? q.opts.filter(o => o !== ans).slice(0, 2) : [];
+    $('opts').innerHTML = q.opts.map((o, i) => `<button class="opt${gone.includes(o) ? ' cut' : ''}" data-o="${i}">${esc(o)}</button>`).join('');
+    $('opts').classList.toggle('on', G.st !== 'ready');
+  }
 }
+$('opts').onclick = e => { const b = e.target.closest('.opt'); if (!b || !G || G.st === 'reveal' || G.st === 'ready') return; G.pick = G.qs[G.i].opts[+b.dataset.o]; reveal(); };
 
 function cue(s) { if (!ytReady) return; player.cueVideoById({videoId: s.v.yt, startSeconds: s.start}); loaded = s.v.yt; }
 function stopVid() { clearInterval(tick); if (ytReady) player.pauseVideo(); }
@@ -513,7 +627,8 @@ function playStep() {
   $('coverTx').textContent = '';
   if (!s.hint) $('hint').innerHTML = '';
   ring('num');
-  $('bMain').textContent = '公布答案';
+  $('bMain').textContent = G.solo ? '不知道，看答案' : '公布答案';
+  if (G.solo) $('bMain').className = 'big sub sm';
   paintStep();
   clearInterval(tick); tick = setInterval(onTick, 50);
 }
@@ -546,7 +661,8 @@ function skipBad() { // 換一首同關卡的
   const rank = x => (underCap(x, count) ? 0 : 2) + (eraOf(x) === q.era ? 0 : 1); // 先守配額，再找同年代
   cand.sort((a, b) => rank(a) - rank(b));
   stopVid();
-  if (cand[0]) { const nq = makeQ(q.mode, cand[0]); nq.x2 = q.x2; G.qs[G.i] = nq; toast('換了一首'); question(); }
+  if (G.fixed) cand = G.spare?.length ? [G.spare.shift()] : []; // 每日播不了就照順序換替補；朋友的題目沒替補，少一題
+  if (cand[0]) { const nq = makeQ(q.mode, cand[0]); nq.x2 = q.x2; if (G.solo) nq.opts = optionsFor(nq); G.qs[G.i] = nq; toast('換了一首'); question(); }
   else { G.qs.splice(G.i, 1); $('qt').textContent = G.qs.length; G.i < G.qs.length ? question() : finish(); }
 }
 
@@ -566,17 +682,32 @@ function reveal() {
   $('ansMeta').innerHTML = (art ? esc(q.song) : esc(q.artist)) + (q.year ? '　<span class="y">' + esc(q.year) + '</span>' : '');
   const playing = q.steps[G.step];
   $('ansStyle').textContent = playing.tag || (playing.v.orig ? '原曲' : (playing.v.style || '改編'));
+  paintSrc(playing.v);
   // 正在播改編、又有原曲 → 可以接著聽原曲對照
   const o = q.orig;
   $('bOrig').style.display = o && !playing.v.orig ? '' : 'none';
   $('prog').firstChild.style.width = ((G.i + 1) / G.qs.length * 100) + '%';
-  $('whoT').innerHTML = `誰答對？<b>+${G.pt}</b>`;
-  paintChips();
+  $('who').hidden = !!G.solo; $('res').hidden = !G.solo;
+  if (G.solo) soloResult(q); else { $('whoT').innerHTML = `誰答對？<b>+${G.pt}</b>`; paintChips(); }
   foldFb();
+}
+// 影片來源：標出頻道並連回 YouTube
+function paintSrc(v) { $('ansSrc').href = v.url || 'https://www.youtube.com/watch?v=' + v.yt; $('ansSrc').innerHTML = `影片來源：<u>${esc(v.channel || 'YouTube')}</u> ↗`; }
+function soloResult(q) {
+  const ans = q.mode === 'artist' ? q.artist : q.song, ok = G.pick === ans, last = G.i + 1 >= G.qs.length;
+  G.ok = ok; G.streak = ok ? G.streak + 1 : 0;
+  const bonus = ok && !G.fixed && G.streak >= 3 ? 1 : 0; // 一般單人局：連對第 3 題起每題多 1 分
+  if (ok) G.score[0] += G.pt + bonus;
+  G.marks[G.i] = ok ? G.step : -1;
+  $('sc').textContent = G.score[0] + ' 分';
+  $('res').className = ok ? 'ok' : 'no';
+  $('res').innerHTML = ok ? `<b>答對了</b><span class="num">+${G.pt}</span>${bonus ? `　連對 ${G.streak} 題 <span class="num">+1</span>` : ''}`
+    : `<b>${G.pick ? '答錯了' : '沒猜到'}</b>${G.pick ? `你選的是「${esc(G.pick)}」` : ''}`;
+  $('bNext').textContent = last ? '看成績' : '下一題'; $('bNext').style.fontSize = '';
 }
 $('bOrig').onclick = () => { const o = G.qs[G.i].orig; if (!o) return;
   player.loadVideoById({videoId: o.yt, startSeconds: startOf(o)}); loaded = o.yt;
-  $('ansStyle').textContent = '原曲'; $('bOrig').style.display = 'none'; G.heardOrig = true; foldFb(); };
+  $('ansStyle').textContent = '原曲'; $('bOrig').style.display = 'none'; G.heardOrig = true; paintSrc(o); foldFb(); };
 function paintChips() {
   $('chips').innerHTML = cfg.players.map((n, i) => `<button class="chip${G.got.has(i) ? ' on' : ''}" data-p="${i}" aria-pressed="${G.got.has(i)}"><span>${esc(n)}</span><span class="num sc" data-pt="${G.pt}">${G.score[i]}</span></button>`).join('');
   const last = G.i + 1 >= G.qs.length;
@@ -588,8 +719,8 @@ $('chips').onclick = e => {
   const i = +b.dataset.p; G.got.has(i) ? G.got.delete(i) : G.got.add(i); paintChips();
 };
 $('bNext').onclick = () => {
-  if (!G.got.size) { const q = G.qs[G.i]; record(q.steps[0].v, q.mode, 'miss'); }
-  G.got.forEach(i => G.score[i] += G.pt);
+  if (G.solo ? !G.ok : !G.got.size) { const q = G.qs[G.i]; record(q.steps[0].v, q.mode, 'miss'); }
+  if (!G.solo) G.got.forEach(i => G.score[i] += G.pt);
   stopVid();
   G.i++;
   G.i < G.qs.length ? nextQ() : finish();
@@ -638,7 +769,7 @@ function fbText() {
 }
 document.querySelectorAll('.fbCopy').forEach(b => b.onclick = async () => {
   const txt = fbText();
-  try { await navigator.clipboard.writeText(txt); toast('已複製，貼給 Claude 就好'); }
+  try { await navigator.clipboard.writeText(txt); toast('已複製回報'); }
   catch (e) { // 剪貼簿被擋：顯示文字讓人長按複製
     let o = $('fbOut'); if (!o) { o = document.createElement('textarea'); o.id = 'fbOut'; o.readOnly = true; }
     o.value = txt; b.after(o); o.select(); toast('請長按文字全選複製'); }
@@ -646,8 +777,15 @@ document.querySelectorAll('.fbCopy').forEach(b => b.onclick = async () => {
 paintCopy();
 
 // ===== 結束 =====
+const maxOf = qs => qs.reduce((n, q) => n + q.steps[0].pt * (q.x2 ? 2 : 1), 0);
 function finish() {
   stopVid();
+  $('rank').hidden = !!G.solo; $('solo').hidden = !G.solo;
+  $('bReplay').style.display = G.daily ? 'none' : '';
+  $('shareTx').textContent = G.daily ? '分享成績' : '把這組題目傳給朋友';
+  $('bShare').style.display = G.daily || G.qs.length ? '' : 'none';
+  if (G.solo) return finishSolo();
+  $('endK').textContent = '最終排名';
   const ord = cfg.players.map((n, i) => ({n, s: G.score[i]})).sort((a, b) => b.s - a.s);
   const top = ord[0].s; let rk = 0, last = null;
   $('rank').innerHTML = ord.map((p, k) => { if (p.s !== last) { rk = k + 1; last = p.s; }
@@ -659,6 +797,35 @@ function finish() {
   releaseAwake();
   show('end');
 }
+function finishSolo() {
+  const t = today(), done = G.i >= G.qs.length;
+  if (G.daily && G.qs.length && !done) { releaseAwake(); paintSetup(); return show('setup'); } // 每日中途離開不算，可以重來
+  if (G.max == null) G.max = maxOf(G.qs);
+  if (G.daily && G.qs.length && !dailyDone()) try { localStorage.setItem(LSD, JSON.stringify({d: t.key, s: G.score[0], max: G.max, m: G.marks})); } catch (e) {}
+  const hit = G.marks.filter(m => m >= 0).length;
+  $('endK').textContent = G.daily ? `每日挑戰・${t.md}` : '你的成績';
+  $('endT').textContent = G.score[0] + ' 分';
+  $('crown').style.display = G.marks.length && hit === G.marks.length ? '' : 'none';
+  $('solo').innerHTML = `<div class="mks">${[...G.marks].map(m => `<i class="m${m == null ? -1 : m}"></i>`).join('')}</div><div>答對 ${hit} / ${G.marks.length} 題${G.daily ? `・滿分 ${G.max}` : ''}</div>${G.daily ? '<div>明天會換一組新的</div>' : ''}`;
+  $('endT').style.animation = 'none'; void $('endT').offsetWidth; $('endT').style.animation = '';
+  releaseAwake();
+  show('end');
+}
+// 分享：每日挑戰分享成績；其他把這局的題目編進網址，朋友打開就是同一組
+const SQ = ['🟩', '🟨', '🟧'];
+function shareText() {
+  const grid = [...G.marks].map(m => SQ[m] || '⬛').join('');
+  if (G.daily) return `原曲是哪首？每日挑戰 ${today().md}\n${grid} ${G.score[0]}/${G.max} 分\n${BASE}`;
+  const link = `${BASE}?q=${G.qs.map(q => q.mode[0] + q.ids[0]).join('.')}${G.solo ? '' : '&p=1'}`;
+  return G.solo ? `我在「原曲是哪首？」拿了 ${G.score[0]} 分 ${grid}\n同一組題目換你：\n${link}` : `「原曲是哪首？」同一組題目換你們玩：\n${link}`;
+}
+$('bShare').onclick = async () => {
+  const text = shareText();
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({text}); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(text); toast('已複製，貼給朋友吧'); }
+  catch (e) { let o = $('fbOut'); if (!o) { o = document.createElement('textarea'); o.id = 'fbOut'; o.readOnly = true; }
+    o.value = text; $('bShare').after(o); o.select(); toast('請長按文字全選複製'); }
+};
 $('bReplay').onclick = () => newGame();
 $('bHome').onclick = () => { paintSetup(); show('setup'); };
 // 「結束」要按兩下確認（frame 裡 confirm() 不一定能用）
@@ -698,7 +865,7 @@ Promise.all([
   fetch('data/orig.json').then(r => r.ok ? r.json() : []).catch(() => [])
 ]).then(([d, o]) => { ALL = d; ORIG = o;
   YEAR = Object.fromEntries([...ALL, ...ORIG].filter(x => x.year).map(x => [x.song, x.year]));
-  paintSetup(); });
+  readShared(); paintSetup(); });
 }
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
